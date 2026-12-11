@@ -1,5 +1,7 @@
 # 0/1 Knapsack Blitz — exact solver
 
+[![reward](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/Zhou-bit0724/knapsack-blitz-solver/reward.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+
 `main.py` (Python 3.13, standard library only) reads the batch from
 `/input/<id>.in` and writes one answer per case to `/output/<id>.out`.
 Standard input is closed and standard output is not read by the harness.

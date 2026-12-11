@@ -28,8 +28,7 @@ def dp_capacity(items, W):
         # dp[:W+1-wi] is a snapshot from before this item, so each item is
         # used at most once.
         cand = [x + vi for x in dp[:W + 1 - wi]]
-        cur = dp[wi:]
-        dp[wi:] = [a if a >= b else b for a, b in zip(cur, cand)]
+        dp[wi:] = list(map(max, dp[wi:], cand))
     return dp[W]
 
 
@@ -38,8 +37,7 @@ def dp_value(items, W, tv):
     dp[0] = 0
     for wi, vi in items:
         cand = [x + wi for x in dp[:tv + 1 - vi]]
-        cur = dp[vi:]
-        dp[vi:] = [a if a < b else b for a, b in zip(cur, cand)]
+        dp[vi:] = list(map(min, dp[vi:], cand))
     for v in range(tv, -1, -1):
         if dp[v] <= W:
             return v
@@ -120,19 +118,22 @@ def main():
     names = os.listdir('/input')
     name = names[0]
     with open('/input/' + name, 'rb') as f:
-        data = f.read().split()
-    it = iter(data)
-    t = int(next(it))
+        nums = list(map(int, f.read().split()))
+    pos = 0
+    t = nums[pos]
+    pos += 1
     out = []
     for _ in range(t):
-        n0 = int(next(it))
-        W = int(next(it))
+        n0 = nums[pos]
+        W = nums[pos + 1]
+        pos += 2
         items = []
         tw = 0
         tv = 0
         for _ in range(n0):
-            w = int(next(it))
-            v = int(next(it))
+            w = nums[pos]
+            v = nums[pos + 1]
+            pos += 2
             if w <= W and v:
                 items.append((w, v))
                 tw += w
